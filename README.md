@@ -1,8 +1,10 @@
 # Order and inventory API on Catalyst by Zoho
 
-An order API for a small shop that never sells more stock than it has, built with serverless functions and Data Store on [Catalyst by Zoho](https://catalyst.zoho.com/).
+An order API for a small shop that never sells more stock than it has, built with functions and Data Store on [Catalyst by Zoho](https://catalyst.zoho.com/).
 
 I work on Catalyst at Zoho. This is my own example, not an official Zoho product.
+
+**About Catalyst by Zoho:** it is an [agent-ready, full-stack cloud](https://catalyst.zoho.com/). One project brings front-end hosting, functions, app hosting, databases, file storage, sign-in, jobs, events and AI services. Coding agents can work with it through [agent skills](https://catalyst.zoho.com/catalyst-agent-skills.html), an [MCP server](https://docs.catalyst.zoho.com/en/ai-toolkit/catalyst-mcp-server/overview/) and a [CLI mode without prompts](https://docs.catalyst.zoho.com/en/ai-toolkit/ni-cli/motivation/).
 
 It reserves stock when an order is placed, holds it for 15 minutes, and gives it back if the order is cancelled or never confirmed.
 Data Store has no transactions, so most of the code is about two questions: what if two buyers want the last one, and what if the process dies between two writes?
