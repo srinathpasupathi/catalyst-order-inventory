@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "targets": ["orders_api", "release_expired"],
+    "ignore": [],
+    "source": "functions"
+  }
+}

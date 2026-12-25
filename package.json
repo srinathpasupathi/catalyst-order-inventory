@@ -1,0 +1,11 @@
+{
+  "name": "catalyst-order-inventory",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm --prefix functions/orders_api install && npm --prefix functions/release_expired install",
+    "sync": "node scripts/sync-lib.js",
+    "test": "node --test test/*.test.js"
+  }
+}

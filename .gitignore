@@ -1,0 +1,8 @@
+node_modules/
+.catalystrc
+.build/
+*.log
+.env
+REPO.json
+# Has your API key in it
+functions/orders_api/catalyst-config.json
