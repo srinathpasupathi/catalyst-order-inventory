@@ -1,4 +1,4 @@
-# Order and inventory API
+# Order and inventory API on Catalyst by Zoho
 
 An order API for a small shop that never sells more stock than it has, built with serverless functions and Data Store on [Catalyst by Zoho](https://catalyst.zoho.com/).
 
@@ -232,6 +232,15 @@ The tests run the real queries against an in-memory stand-in for Data Store. The
 - the installed SDK against a local server, to check that it does resend an insert.
 
 After each of these, stock on the shelf plus stock reserved or sold must equal what was there at the start.
+
+## Related examples
+
+- [catalyst-spreadsheet-export](https://github.com/srinathpasupathi/catalyst-spreadsheet-export): export a table to an Excel file in the background
+- [catalyst-appointment-booking](https://github.com/srinathpasupathi/catalyst-appointment-booking): take bookings without double booking
+- [catalyst-expense-approvals](https://github.com/srinathpasupathi/catalyst-expense-approvals): submit, approve and reject expenses with an audit trail
+- [catalyst-feedback-board](https://github.com/srinathpasupathi/catalyst-feedback-board): collect ideas and votes from visitors
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 
