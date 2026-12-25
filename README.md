@@ -112,6 +112,8 @@ Replace `replace-me` with a long random value. Git ignores this file. The API re
 
 ### 3. Deploy
 
+The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
+
 ```bash
 catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
 npm run setup
@@ -119,7 +121,7 @@ npm test
 catalyst deploy --only functions
 ```
 
-Keep the existing `catalyst.json` if the CLI asks.
+Check afterwards that the content of `catalyst.json` is unchanged.
 
 ### 4. Schedule the job
 
@@ -193,7 +195,7 @@ An order can have up to 10 different products. If one is short, the whole order 
 - **One very popular product is slow.** Only one order at a time can take the next number for a SKU. The others try again, and after 12 rounds the API answers 503.
 - **Use Node.js 22 or later on your own machine too.** On Node.js 20, `npm install @zcatalyst/auth` without a version installed 0.0.4 instead of 1.0.1, with no error. The versions here are pinned for that reason.
 - **`lib/` exists twice.** Each function is deployed from its own folder. Edit `functions/orders_api/lib`, then run `npm run sync`.
-- **An Advanced I/O function has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/) by default and a job function has [15 minutes](https://docs.catalyst.zoho.com/en/serverless/help/functions/job-functions/) by default.** The job stops a minute early and leaves the rest for the next run.
+- **By default, an Advanced I/O function has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/) and a job function has [15 minutes](https://docs.catalyst.zoho.com/en/serverless/help/functions/job-functions/).** The job stops a minute early and leaves the rest for the next run.
 
 ## What this relies on
 
