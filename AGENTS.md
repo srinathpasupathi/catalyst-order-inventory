@@ -27,7 +27,7 @@
 - ZCQL returns rows wrapped as `{ TableName: { ... } }`.
 - Only a unique column stops a race. A conditional UPDATE is not a lock; use an insert into a unique column.
 - `=` in ZCQL ignores case, but a unique column does not. `validate.js` turns every `sku` into lower case. Keep that, or two spellings of one product can be sold twice.
-- A SELECT returns at most 300 rows. A query can have at most five WHERE conditions.
+- A SELECT returns at most 300 rows by default. A query can have at most five WHERE conditions by default.
 - In `catalyst.json` the functions folder is set with `source`.
 
 ## Do not change
@@ -38,3 +38,7 @@
 - Do not give stock back before the outcome is inserted, and do not mark an order as settled before the stock is back.
 - Do not trust a duplicate error by itself. Read the row and compare: it may be your own, sent twice.
 - Do not skip the validation in `validate.js`. Values are placed in ZCQL strings.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

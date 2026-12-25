@@ -193,7 +193,7 @@ An order can have up to 10 different products. If one is short, the whole order 
 - **One very popular product is slow.** Only one order at a time can take the next number for a SKU. The others try again, and after 12 rounds the API answers 503.
 - **Use Node.js 22 or later on your own machine too.** On Node.js 20, `npm install @zcatalyst/auth` without a version installed 0.0.4 instead of 1.0.1, with no error. The versions here are pinned for that reason.
 - **`lib/` exists twice.** Each function is deployed from its own folder. Edit `functions/orders_api/lib`, then run `npm run sync`.
-- **An Advanced I/O function has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/) and a job function has [15 minutes](https://docs.catalyst.zoho.com/en/serverless/help/functions/job-functions/).** The job stops a minute early and leaves the rest for the next run.
+- **An Advanced I/O function has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/) by default and a job function has [15 minutes](https://docs.catalyst.zoho.com/en/serverless/help/functions/job-functions/) by default.** The job stops a minute early and leaves the rest for the next run.
 
 ## What this relies on
 
@@ -232,6 +232,10 @@ The tests run the real queries against an in-memory stand-in for Data Store. The
 - the installed SDK against a local server, to check that it does resend an insert.
 
 After each of these, stock on the shelf plus stock reserved or sold must equal what was there at the start.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
